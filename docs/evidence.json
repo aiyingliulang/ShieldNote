@@ -1,0 +1,106 @@
+{
+  "utc": "2026-12-19T14:30:44.302Z",
+  "rpc": "https://bsc-testnet-rpc.publicnode.com/",
+  "sample": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+  "direct": {
+    "trace": [
+      {
+        "method": "eth_chainId",
+        "ms": 476,
+        "result": "0x61"
+      },
+      {
+        "method": "eth_getTransactionByHash",
+        "ms": 245,
+        "result": {
+          "hash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+          "blockHash": "0xd074d0e94134fca9146c8f09b16f4432c7363c42c0b544a571d1898d2c68f5a1",
+          "blockNumber": "0x8e7af6a",
+          "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+          "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+          "value": "0x0"
+        }
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "ms": 268,
+        "result": {
+          "transactionHash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+          "blockHash": "0xd074d0e94134fca9146c8f09b16f4432c7363c42c0b544a571d1898d2c68f5a1",
+          "blockNumber": "0x8e7af6a",
+          "status": "0x1",
+          "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+          "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62"
+        }
+      },
+      {
+        "method": "eth_blockNumber",
+        "ms": 195,
+        "result": "0x8e7afad"
+      }
+    ],
+    "setupMs": 0,
+    "data": {
+      "chain": 97,
+      "hash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+      "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+      "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+      "wei": "0",
+      "status": "Success",
+      "block": 149401450,
+      "confirmations": 68
+    },
+    "echo": true
+  },
+  "nym": {
+    "trace": [
+      {
+        "method": "eth_chainId",
+        "ms": 9985,
+        "result": "0x61"
+      },
+      {
+        "method": "eth_getTransactionByHash",
+        "ms": 723,
+        "result": {
+          "hash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+          "blockHash": "0xd074d0e94134fca9146c8f09b16f4432c7363c42c0b544a571d1898d2c68f5a1",
+          "blockNumber": "0x8e7af6a",
+          "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+          "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+          "value": "0x0"
+        }
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "ms": 1173,
+        "result": {
+          "transactionHash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+          "blockHash": "0xd074d0e94134fca9146c8f09b16f4432c7363c42c0b544a571d1898d2c68f5a1",
+          "blockNumber": "0x8e7af6a",
+          "status": "0x1",
+          "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+          "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62"
+        }
+      },
+      {
+        "method": "eth_blockNumber",
+        "ms": 432,
+        "result": "0x8e7afd7"
+      }
+    ],
+    "setupMs": 6541,
+    "data": {
+      "chain": 97,
+      "hash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+      "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+      "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+      "wei": "0",
+      "status": "Success",
+      "block": 149401450,
+      "confirmations": 110
+    },
+    "echo": true
+  },
+  "differentExit": true
+}

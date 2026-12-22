@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ShieldNote · Private notes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap">
+<strong><svg viewBox="0 0 40 44" width="35" height="39"><path fill="#222342" d="M20 1 38 8V20Q38 34 20 43Q2 34 2 20V8Z"/><path fill="#ff9474" d="M20 7 32 12V21Q32 29 20 36Z"/><path stroke="white" fill="none" stroke-width="3" d="m11 20 6 6 12-13"/></svg>ShieldNote</strong>
+<nav><button id="compose" class="active"><i data-i="edit"></i>New note</button><button id="vault"><i data-i="vault"></i>Local vault <small id="num">0</small></button></nav>
+<div class="status"><b></b> Local only</div></div></header>
+<main class="wrap">
+<h1 id="heading">Create a private note</h1>
+<p id="subtitle">Encrypt a message in your browser and share it with a single link.</p>
+<div class="grid">
+<section>
+<div id="editor">
+<div class="row"><label for="message"><i data-i="note"></i>Note content</label><button class="soft" id="sample"><i data-i="spark"></i>Try sample</button></div>
+<label for="tx">BSC testnet transaction (optional)</label>
+<input id="tx" autocomplete="off" spellcheck="false" placeholder="0x… or use Try sample">
+<div class="paper"><textarea id="message" spellcheck="false" autocomplete="off" maxlength="2000" placeholder="Write your private note here…"></textarea><div id="count">0 / 2,000</div></div>
+<div class="options">
+<div><label for="expiry"><i data-i="clock"></i>Expires in</label><select id="expiry"><option value="600000">10 minutes</option><option value="3600000">1 hour</option><option selected value="86400000">24 hours</option><option value="604800000">7 days</option><option value="0">Never</option></select></div>
+<div><label for="burn"><i data-i="fire"></i>Burn after reading</label><label class="switch"><input type="checkbox" id="burn" role="switch"><span></span><em id="state">Off</em></label></div>
+</div>
+<button id="create" class="primary"><i data-i="lock"></i>Encrypt & create link<i data-i="arrow"></i></button>
+<div class="hint"><i data-i="info"></i>Expiry and burn are simulated in this browser.</div>
+</div>
+<div id="result" hidden>
+<h2>Encrypted link</h2><p>Anyone with the full link can read this note. Share it privately.</p><textarea id="link" readonly aria-label="Encrypted link"></textarea>
+<button class="primary" id="copy">Copy link</button><button id="save" class="secondary">Save to local vault</button><button class="back">Create another note</button>
+</div>
+<div id="reader" hidden><p id="details"></p><button class="primary" id="reveal">Reveal note</button><pre hidden id="plain"></pre><section id="check" hidden><p>Only this public transaction hash goes to the local Nym bridge. The RPC provider sees the hash.</p><pre id="hash"></pre><button id="verify" class="primary">Verify on BSC testnet via Nym</button><pre id="receipt" aria-live="polite"></pre></section><button class="back">Close and create a note</button></div>
+<div id="list" hidden></div>
+<div id="feedback" role="status"></div>
+</section>
+<aside>
+<div class="score"><div>Privacy score<div><strong id="points">85</strong> / 100</div></div><img src="shield.svg" alt=""></div>
+<div class="checks">
+<div><i></i><div>AES-256-GCM<p>Encrypted on your device</p></div></div>
+<div><i></i><div>Key in URL fragment<p>Kept out of HTTP requests</p></div></div>
+<div><i></i><div>No server storage<p>No note uploads or tracking</p></div></div>
+<div id="timecheck"><i></i><div>Link expiry<p id="duration">Expires in 24 hours</p></div></div>
+<div id="burncheck" class="off"><i></i><div>Burn after reading<p id="burntext">Disabled</p></div></div>
+</div>
+<button id="model"><i data-i="shield"></i>View threat model<i data-i="arrow"></i></button>
+</aside></div>
+<footer><span>ShieldNote · Hackathon demo</span><span>Unaudited · Use sample data only</span></footer>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2>Threat model</h2>
+<p>The score describes composer settings. It is a demo checklist, not a security rating. Browser encryption, fragment sharing and no uploads count for 25 points each. Expiry adds 10 and burn adds 15.</p>
+<p>The URL contains both ciphertext and key. Anyone who sees the link, including a chat service, can decrypt it. History, clipboard sync, extensions and compromised scripts can expose it. The host can see your IP and request time.</p>
+<p>Expiry trusts your clock. Burn marks this browser profile only. Another device or cleared storage can bypass it. Neither prevents copies.</p>
+<p>The vault wraps links with a key stored in this browser. Anyone with access to the profile can open them. Clearing site data loses the vault.</p></dialog>
+<script type="module" src="app.mjs"></script>
+</html>

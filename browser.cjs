@@ -1,0 +1,28 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch()
+ try{
+ const p=await browser.newPage()
+ const requests=[]
+ p.on('request',r=>{if(r.method()==='POST'||!r.url().startsWith('http://127.0.0.1:8092/'))requests.push(r)})
+ await p.goto('http://127.0.0.1:8092/')
+ await p.click('#sample')
+ const hash=await p.inputValue('#tx')
+ await p.click('#create')
+ await p.waitForSelector('#link')
+ const url=await p.inputValue('#link')
+ assert(!url.includes(hash))
+ await p.goto(url)
+ await p.click('#reveal')
+ await p.waitForSelector('#verify')
+ assert.equal(requests.length,0)
+ if(!process.env.LIVE)await p.route('**/verify',r=>r.fulfill({status:503}))
+ await p.click('#verify')
+ await p.waitForFunction(()=>!document.querySelector('#verify').disabled,null,{timeout:160000})
+ assert.equal(requests.length,1)
+ assert.equal(requests[0].postData(),hash)
+ const text=await p.innerText('#receipt')
+ console.log(text)
+ assert.match(text,process.env.LIVE?/chain · 97/:/No direct fallback/)
+ }finally{await browser.close()}
+})()

@@ -1,0 +1,266 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ShieldNote • Offline receipt replay</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;padding:0 26px 38px;background:radial-gradient(ellipse at 18% 35%,#332963,transparent 56%),#100f21;color:#faf8ff;font:18px/1.46 Inter,Arial,sans-serif;min-height:100vh}
+header,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid #494360;font-size:25px;letter-spacing:-1px}
+small,label,nav,summary{font:bold 14px/1.5 monospace;letter-spacing:1px;color:#c3afff;text-transform:uppercase}
+header small{color:#ffbc8e}main{display:grid;grid-template-columns:32% 1fr;gap:5%;margin:42px 0 28px}
+svg{width:158px}h1,h2{letter-spacing:-.045em;line-height:1.08;margin:14px 0}h1{font-size:46px}h2{font-size:34px}
+p,footer{color:#cbc6df}article,details{background:#201e36;border:1px solid #464261;border-radius:23px;padding:28px}
+nav{padding-bottom:20px}nav span{color:#a39db9;border-top:3px solid #494561;padding-top:10px;flex:1}nav .on{border-color:#ffac75;color:#ffc29a}
+code,pre,textarea,.box{display:block;overflow-wrap:anywhere;white-space:pre-wrap;background:#121125;border:1px solid #464261;padding:14px;border-radius:10px;color:#eee9ff;margin:7px 0 17px;font:16px/1.45 monospace;width:100%}
+textarea,.box{font:inherit}button{font:bold 17px Inter,Arial,sans-serif;border:none;border-radius:12px;background:#ffaf7b;color:#221629;padding:15px 21px;cursor:pointer}button:hover,button:focus-visible{background:#ffcea9;outline:3px solid #fff}
+footer{font-size:16px}footer button{background:#302d4b;color:white;padding:10px 15px}footer button:hover{color:#201e36}
+strong{color:#8ce7cc}.line{padding:10px 0;border-bottom:1px solid #45415b}.line:last-of-type{margin-bottom:20px}details{padding:16px 20px;margin-top:16px}summary{cursor:pointer}table{width:100%;font:16px/2 monospace;text-align:right}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}pre{max-height:320px;overflow:auto}article,main>*{min-width:0}
+@media(max-width:800px){main{display:block;margin:20px 0}svg{float:right;width:83px}h1{font-size:30px}h2{font-size:26px}article{padding:17px}body{padding:0 14px 30px}nav,table{font-size:12px}nav{gap:6px}table{table-layout:fixed}th:first-child{width:55%}}
+</style>
+<header><b>ShieldNote</b><small>Offline replay · evidence.json · No live requests</small></header>
+<main><aside><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150">
+<defs>
+<linearGradient id="a" x2=".75" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#c1b6ff"/><stop offset="1" stop-color="#7562c2"/></linearGradient>
+<linearGradient id="b" x2=".9" y2=".85"><stop stop-color="#aa99ff"/><stop offset="1" stop-color="#493c98"/></linearGradient>
+<linearGradient id="c" x2=".7" y2="1"><stop stop-color="#ffdbac"/><stop offset="1" stop-color="#ff835d"/></linearGradient>
+<radialGradient id="d"><stop stop-color="#7664be" stop-opacity=".45"/><stop offset="1" stop-color="#7664be" stop-opacity="0"/></radialGradient>
+<path id="s" d="M90 10Q110 24 137 27V64Q137 104 90 131Q43 104 43 64V27Q70 24 90 10Z"/>
+<path id="star" d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11"/>
+</defs>
+<ellipse fill="url(#d)" cx="90" cy="132" rx="65" ry="11"/>
+<g transform="rotate(9 90 70)">
+<use href="#s" x="6" y="2" fill="#6855ae"/>
+<use href="#s" fill="url(#a)" stroke="white" stroke-width="2"/>
+<use href="#s" transform="translate(14 12) scale(.84 .82)" fill="url(#b)" stroke="#6957b4" stroke-width="2"/>
+<path fill="white" opacity=".15" d="M90 22V118Q50 95 51 62V35Q70 33 90 22"/>
+<path d="M78 65V54a12 12 0 0 1 24 0V65" fill="none" stroke="#fff4e6" stroke-width="7"/>
+<rect x="69" y="61" width="42" height="33" rx="7" fill="#ba5648"/>
+<rect x="68" y="58" width="42" height="33" rx="7" fill="url(#c)" stroke="#ffceab"/>
+<path fill="#382f70" d="M86 76a5 5 0 1 1 6 0l1 7h-8Z"/>
+</g>
+<use href="#star" x="27" y="51" fill="#ff916c"/><use href="#star" x="149" y="95" fill="#8670d8"/><use href="#star" transform="translate(131 18) scale(.65)" fill="#927aed"/>
+<circle cx="31" cy="96" r="3" fill="#ac99ec"/><circle cx="159" cy="62" r="3" fill="#ffa881"/>
+</svg>
+<h1>Private note.<br>Public receipt.</h1>
+<p>Encrypt a handoff in your browser. Follow one recorded Nym lookup on BSC testnet.</p>
+<small>Saved diagnostic</small><br><span id=date></span><p>Live Nym queries require the local Node bridge. Testnet reads only. No wallet, signing or transfers.</p></aside>
+<article><nav></nav><section aria-live=polite></section></article></main>
+<footer>Sample data only. Anyone with the full link can read the note.<button id=reset>Start over</button></footer>
+<details id=live><summary>Run a live query locally</summary><p>In the <a href="https://github.com/aiyingliulang/ShieldNote#run-the-network-edition">source folder</a>, use Node 22+. Run npm ci, then npm start. Open the loopback URL in the project README on the reader’s machine. Choose Try sample, encrypt, open, reveal and select Verify on BSC testnet via Nym. Allow 150 seconds. This replay stays offline even if the bridge is running.</p>
+<p>The bridge sends four RPC calls through Nym. Network discovery and gateway setup use direct connections. If the tunnel fails, verification stops. Only the diagnostic compares direct RPC with Nym. A single provider supplies the results.</p></details>
+<details><summary>Inspect embedded evidence.json</summary><pre></pre></details>
+<script>
+'use strict'
+const encode = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+function decode(str) {
+  if (!/^[A-Za-z0-9_-]+$/.test(str)) throw Error('Invalid encoding')
+  const bytes = Uint8Array.from(atob(str.replaceAll('-','+').replaceAll('_','/')), c=>c.charCodeAt(0))
+  if (encode(bytes)!==str) throw Error('Invalid encoding')
+  return bytes
+}
+const newKey = (extractable=false) => crypto.subtle.generateKey({name:'AES-GCM',length:256},extractable,['encrypt','decrypt'])
+async function seal(text,key) {
+  const iv=crypto.getRandomValues(new Uint8Array(12))
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text))
+  return encode(iv)+'.'+encode(data)
+}
+async function unseal(value,key) {
+  const [iv,data]=value.split('.')
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(iv)},key,decode(data)))
+}
+async function pack(text,ttl,burn,tx='') {
+  if(tx&&!/^0x[0-9a-f]{64}$/i.test(tx))throw Error('Invalid hash')
+  const key=await newKey(true)
+  const data=await seal(JSON.stringify({text,tx,expires:ttl?Date.now()+ttl:0,burn}),key)
+  return 'v1.'+data+'.'+encode(await crypto.subtle.exportKey('raw',key))
+}
+async function unpack(token) {
+  const [version,iv,data,raw,...rest]=token.split('.')
+  if(token.length>14000 || version!=='v1'||rest.length||raw?.length!==43||iv.length!==16) throw Error('Invalid link')
+  const key=await crypto.subtle.importKey('raw',decode(raw),'AES-GCM',false,['decrypt'])
+  const note=JSON.parse(await unseal(iv+'.'+data,key))
+  if(typeof note.text!=='string'||typeof note.burn!=='boolean'||!Number.isSafeInteger(note.expires)) throw Error('Invalid note')
+  if(note.tx!==undefined && (typeof note.tx!=='string'||(note.tx&&!/^0x[0-9a-f]{64}$/i.test(note.tx))))throw Error('Invalid hash')
+  return {...note,id:encode(await crypto.subtle.digest('SHA-256',decode(data)))}
+}
+const expired = note => !!note.expires && Date.now()>=note.expires
+
+const rpc='https://bsc-testnet-rpc.publicnode.com/'
+const sample='0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c'
+const valid=h=>typeof h==='string' && /^0x[0-9a-fA-F]{64}$/.test(h)
+async function verify(hash,send,trace=[]){
+ if(!valid(hash)) throw Error('Invalid hash')
+ hash=hash.toLowerCase()
+ let id=0
+ async function call(method,params=[]){
+  const request={jsonrpc:'2.0',id:++id,method,params}
+  const start=Date.now()
+  const r=await send(rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(request),redirect:'error',signal:AbortSignal.timeout(60000)})
+  if(!r.ok)throw Error(method+' HTTP '+r.status)
+  const {result,id:reply,jsonrpc}=await r.json()
+  if(reply!==request.id||jsonrpc!=='2.0'||result==null)throw Error(method+' unavailable')
+  trace.push({method,ms:Date.now()-start,result:typeof result==='string'?result:Object.fromEntries(['hash','transactionHash','blockHash','blockNumber','status','from','to','value'].filter(k=>k in result).map(k=>[k,result[k]]))})
+  return result
+ }
+ if(await call('eth_chainId')!=='0x61')throw Error('Wrong chain')
+ const tx=await call('eth_getTransactionByHash',[hash])
+ const receipt=await call('eth_getTransactionReceipt',[hash])
+ const head=await call('eth_blockNumber')
+ if(tx.hash!==hash||receipt.transactionHash!==hash||!valid(tx.blockHash)||tx.blockHash!==receipt.blockHash||tx.blockNumber!==receipt.blockNumber||!['0x0','0x1'].includes(receipt.status)||![head,tx.blockNumber,tx.value].every(v=>/^0x[0-9a-f]+$/i.test(v))||BigInt(head)<BigInt(tx.blockNumber))throw Error('Inconsistent RPC data')
+ return {chain:97,hash,from:tx.from,to:tx.to??'Contract creation',wei:BigInt(tx.value).toString(),status:receipt.status==='0x1'?'Success':'Reverted',block:Number(tx.blockNumber),confirmations:Number(BigInt(head)-BigInt(tx.blockNumber)+1n)}
+}
+
+const record={
+  "utc": "2026-12-19T14:30:44.302Z",
+  "rpc": "https://bsc-testnet-rpc.publicnode.com/",
+  "sample": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+  "direct": {
+    "trace": [
+      {
+        "method": "eth_chainId",
+        "ms": 476,
+        "result": "0x61"
+      },
+      {
+        "method": "eth_getTransactionByHash",
+        "ms": 245,
+        "result": {
+          "hash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+          "blockHash": "0xd074d0e94134fca9146c8f09b16f4432c7363c42c0b544a571d1898d2c68f5a1",
+          "blockNumber": "0x8e7af6a",
+          "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+          "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+          "value": "0x0"
+        }
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "ms": 268,
+        "result": {
+          "transactionHash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+          "blockHash": "0xd074d0e94134fca9146c8f09b16f4432c7363c42c0b544a571d1898d2c68f5a1",
+          "blockNumber": "0x8e7af6a",
+          "status": "0x1",
+          "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+          "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62"
+        }
+      },
+      {
+        "method": "eth_blockNumber",
+        "ms": 195,
+        "result": "0x8e7afad"
+      }
+    ],
+    "setupMs": 0,
+    "data": {
+      "chain": 97,
+      "hash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+      "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+      "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+      "wei": "0",
+      "status": "Success",
+      "block": 149401450,
+      "confirmations": 68
+    },
+    "echo": true
+  },
+  "nym": {
+    "trace": [
+      {
+        "method": "eth_chainId",
+        "ms": 9985,
+        "result": "0x61"
+      },
+      {
+        "method": "eth_getTransactionByHash",
+        "ms": 723,
+        "result": {
+          "hash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+          "blockHash": "0xd074d0e94134fca9146c8f09b16f4432c7363c42c0b544a571d1898d2c68f5a1",
+          "blockNumber": "0x8e7af6a",
+          "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+          "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+          "value": "0x0"
+        }
+      },
+      {
+        "method": "eth_getTransactionReceipt",
+        "ms": 1173,
+        "result": {
+          "transactionHash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+          "blockHash": "0xd074d0e94134fca9146c8f09b16f4432c7363c42c0b544a571d1898d2c68f5a1",
+          "blockNumber": "0x8e7af6a",
+          "status": "0x1",
+          "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+          "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62"
+        }
+      },
+      {
+        "method": "eth_blockNumber",
+        "ms": 432,
+        "result": "0x8e7afd7"
+      }
+    ],
+    "setupMs": 6541,
+    "data": {
+      "chain": 97,
+      "hash": "0xc1c7d49278863a4eabfb49262cae8bd881e8dca6d1685453003491028407554c",
+      "from": "0x94f21386c6e58275fa5530227c42fcf5a421f3b2",
+      "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+      "wei": "0",
+      "status": "Success",
+      "block": 149401450,
+      "confirmations": 110
+    },
+    "echo": true
+  },
+  "differentExit": true
+}
+
+const $=s=>document.querySelector(s)
+$('pre').textContent=JSON.stringify(record,null,2)
+$('#date').textContent=record.utc.slice(0,19).replace('T',' ')+' UTC'
+function show(step,title,content,action,next){
+ $('nav').innerHTML=['Write','Link','Read','Receipt','Trace'].map((t,i)=>'<span class="'+(i===step?'on':'')+'">'+t+'</span>').join('')
+ $('section').innerHTML='<h2>'+title+'</h2>'+content+'<button id=go>'+action+'</button>'
+ $('#go').onclick=async e=>{
+  e.target.disabled=true
+  try{await next()}catch{
+   $('section').textContent='Stopped. Could not process this sample or verify the saved responses. Use a current browser with Web Crypto. No network retry.'
+  }
+ }
+}
+function start(){
+ $('#live').open=false
+ show(0,'Send a testnet reference','<label for=note>Sample note</label><textarea id=note maxlength=220 rows=2>Please check this testnet receipt before our demo.</textarea><label>Fixed public transaction</label><code></code><p>The note and hash are encrypted together with a fresh AES-256-GCM key.</p>','Encrypt sample →',async()=>{
+ const token=await pack($('#note').value,0,false,sample)
+ show(1,'One link holds the key','<p>The part after # contains the IV, ciphertext and key. This demo keeps the fragment in memory.</p><code></code><p>Open it here as the reader. Keep real links private.</p>','Open as reader →',async()=>{
+ const n=await unpack(token)
+ if(n.tx!==record.sample)throw Error()
+ show(2,'A note is waiting','<p>Decrypted locally. The message stays hidden until you reveal it.</p><div class=box>Transaction attached · No lookup requested</div><p>In the full app, expiry and burn apply locally. Copies can still exist.</p>','Reveal note →',()=>{
+ show(2,'Read the handoff','<div class=box></div><label>Attached hash</label><code></code><p>Live mode sends only this hash to the local bridge after your approval. Here we check saved responses offline.</p>','Replay saved Nym receipt →',()=>receipt(n.tx))
+ $('.box').textContent=n.text
+ $('code').textContent=n.tx
+ })
+ })
+ $('code').textContent='#'+token
+ })
+ $('code').textContent=sample
+}
+async function receipt(hash){
+ const d=await verify(hash,async(_,req)=>{
+ const {id,method}=JSON.parse(req.body),entry=record.nym.trace[id-1]
+ if(entry.method!==method)throw Error()
+ return {ok:true,json:async()=>({id,jsonrpc:'2.0',result:entry.result})}
+ })
+ if(Object.keys(d).some(k=>record.nym.data[k]!==d[k]))throw Error()
+ show(3,'Recorded receipt',Object.entries({'BSC testnet':d.chain,Status:d.status,Block:d.block.toLocaleString('en-US'),'Confirmations at capture':d.confirmations,'Value (wei)':d.wei}).map(([k,v])=>'<div class=line>'+k+'<strong>'+v+'</strong></div>').join('')+'<p>One provider reported success. This zero-value transaction does not demonstrate payment.</p>','Compare recorded routes →',trace)
+}
+function trace(){
+ const {nym,direct}=record
+ show(4,'Four reads through Nym','<table><tr><th>RPC · ms</th><th>Direct</th><th>Nym</th></tr>'+nym.trace.map((e,i)=>'<tr><td>'+e.method+'</td><td>'+direct.trace[i].ms+'</td><td>'+e.ms+'</td></tr>').join('')+'</table><p>Extra tunnel setup took '+nym.setupMs+' ms. IP echoes differed in this diagnostic. One run cannot establish anonymity or typical latency.</p><p>Live verification stops if Nym fails. The direct route was a diagnostic baseline only.</p>','View live setup ↓',()=>{
+ $('#live').open=true;$('#live').scrollIntoView();$('#go').disabled=false
+ })
+}
+$('#reset').onclick=start
+start()
+</script></html>
